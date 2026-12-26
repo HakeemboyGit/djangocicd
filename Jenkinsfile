@@ -57,7 +57,7 @@ pipeline {
                         rsync -az --delete \
                             --exclude='.git/' \
                             --exclude='ci-venv/' \
-                            ./ ${DEPLOY_USER}@${SERVER_IP}:${APP_DIR}/source/
+                            ./ ${DEPLOY_USER}@${SERVER_IP}:${APP_DIR}/
                     '''
 
                     sh '''
@@ -67,11 +67,11 @@ pipeline {
 
                         cd "$APP_DIR"
 
-                        ./venv/bin/pip install -r source/requirements.txt
+                        ./venv/bin/pip install -r requirements.txt
 
-                        ./venv/bin/python source/manage.py migrate --noinput
+                        ./venv/bin/python manage.py migrate --noinput
 
-                        ./venv/bin/python source/manage.py collectstatic --noinput
+                        ./venv/bin/python manage.py collectstatic --noinput
 
                         sudo /usr/bin/systemctl restart "$SERVICE"
 
