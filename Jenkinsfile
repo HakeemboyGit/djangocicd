@@ -57,6 +57,7 @@ pipeline {
                         rsync -az --delete \
                             --exclude='.git/' \
                             --exclude='ci-venv/' \
+                            --exclude=venv/   \
                             ./ ${DEPLOY_USER}@${SERVER_IP}:${APP_DIR}/
                     '''
 
