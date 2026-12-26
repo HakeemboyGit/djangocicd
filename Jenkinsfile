@@ -52,7 +52,7 @@ pipeline {
 
                         ssh -o BatchMode=yes \
                             ${DEPLOY_USER}@${SERVER_IP} \
-                            "mkdir -p ${APP_DIR}/source"
+                            "mkdir -p ${APP_DIR}"
 
                         rsync -az --delete \
                             --exclude='.git/' \
