@@ -13,7 +13,7 @@ pipeline {
         SERVER_IP = '192.168.50.4'
         DEPLOY_USER = 'deploy'
         SERVICE_NAME = 'djcicd'
-        SSH_CREDENTIAL = 'django-deploy-key'
+        SSH_CREDENTIAL = 'django_deploy_key'
     }
 
     stages {
